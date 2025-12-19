@@ -39,7 +39,6 @@
     "start": "npm run examples:start",
     "generate:schemas": "tsx scripts/generate-schemas.ts && prettier --write \"src/generated/**/*\"",
     "build": "npm run generate:schemas && node scripts/run-bun.mjs build.bun.ts",
-    "prepack": "npm run build",
     "build:all": "npm run build && npm run examples:build",
     "test": "bun test src",
     "test:e2e": "playwright test",
