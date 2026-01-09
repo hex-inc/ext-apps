@@ -10,6 +10,13 @@
   "description": "MCP Apps SDK — Enable MCP servers to display interactive user interfaces in conversational clients.",
   "type": "module",
   "main": "./dist/src/app.js",
+  "types": "./dist/src/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "react": ["./dist/src/react/index.d.ts"],
+      "app-bridge": ["./dist/src/app-bridge.d.ts"]
+    }
+  },
   "exports": {
     ".": {
       "types": "./dist/src/app.d.ts",
@@ -44,11 +51,9 @@
     "examples/*"
   ],
   "scripts": {
-    "postinstall": "node scripts/setup-bun.mjs || echo 'setup-bun.mjs failed or not available'",
     "start": "npm run examples:start",
     "generate:schemas": "tsx scripts/generate-schemas.ts && prettier --write \"src/generated/**/*\"",
     "build": "npm run generate:schemas && node scripts/run-bun.mjs build.bun.ts",
-    "prepack": "npm run build",
     "build:all": "npm run examples:build",
     "test": "bun test src",
     "test:e2e": "playwright test",
@@ -61,7 +66,6 @@
     "examples:start": "NODE_ENV=development npm run build && bun examples/run-all.ts start",
     "examples:dev": "NODE_ENV=development bun examples/run-all.ts dev",
     "watch": "nodemon --watch src --ext ts,tsx --exec 'bun build.bun.ts'",
-    "prepare": "node scripts/setup-bun.mjs && npm run build && husky",
     "docs": "typedoc",
     "docs:watch": "typedoc --watch",
     "prettier": "prettier -u \"**/*.{js,jsx,ts,tsx,mjs,json,md,yml,yaml}\" --check",
